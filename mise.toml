@@ -1,0 +1,15 @@
+[tools]
+node = "26.15.0"
+"npm:@commitlint/cli" = "21.2.4"
+
+[tools."http:openxr-simulator"]
+version = "1.7.1"
+url = "https://github.com/elliotttate/OpenXR-Simulator/releases/download/v1.7.1/OpenXR-Simulator-v1.7.1-windows.zip"
+checksum = "sha256:8bc7039f9762cfebbec583884c1cec4abb3095733323230eb9ba741bc86f976a"
+bin_path = "."
+
+[env]
+OPENXR_SIMULATOR_ROOT = { value = "{{ tools['http:openxr-simulator'].path }}", tools = true }
+
+[hooks]
+postinstall = 'if exist .git (git config --local hook.commitlint.event commit-msg && git config --local hook.commitlint.command "mise exec -- commitlint --edit")'
